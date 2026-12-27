@@ -168,8 +168,9 @@ func rotate(x, y, theta float64) (rx, ry float64) {
 }
 
 func imageToRGBA(src image.Image) *image.RGBA {
-	dst := image.NewRGBA(src.Bounds())
-	draw.Draw(dst, dst.Rect, src, image.ZP, draw.Src)
+	bounds := src.Bounds()
+	dst := image.NewRGBA(bounds.Sub(bounds.Min))
+	draw.Draw(dst, dst.Rect, src, bounds.Min, draw.Src)
 	return dst
 }
 
