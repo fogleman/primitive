@@ -44,7 +44,7 @@ func NewModel(target image.Image, background Color, size, numWorkers int) *Model
 	model.Scale = scale
 	model.Background = background
 	model.Target = imageToRGBA(target)
-	model.Current = uniformRGBA(target.Bounds(), background.NRGBA())
+	model.Current = uniformRGBA(model.Target.Bounds(), background.NRGBA())
 	model.Score = differenceFull(model.Target, model.Current)
 	model.Context = model.newContext()
 	for i := 0; i < numWorkers; i++ {
